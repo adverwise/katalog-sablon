@@ -337,20 +337,20 @@ function BODY(p,m,o){
 const T = {
  /* ---------- A1 · TIGER ---------- */
  A1:p=>{
-   const m=modeOf(p), o={badge:`<span class="badge">%${p.pct}</span>`, logo:logo(150,1), twoName:true, center:true, dl:'SON GÜN 30 KASIM', dlNoTwo:true, h60:true};
+   const m=modeOf(p), o={badge:`<span class="badge">%${p.pct}</span>`, logo:logo(150,1), twoName:true, center:true, dl:'BUGÜN GECE BİTİYOR', dlNoTwo:true, h60:true};
    if(m==='three'){
      const cells=GEO.three(36).map((g,i)=>ph(p.imgs[i],g)).join("");
      return `<div lang="tr" class="ad a1">${zebra()}${cells}<div class="tx" style="${box({x:36,y:552,w:1008,h:492})}"><div class="inner">${BODY(p,m,o)}</div></div></div>`;
    }
    const L=sideLayout(p);
-   const lg = m==='two' ? LOGO_ON(GEO.rimg,logo(140))+`<div class="abs dlp" style="left:${GEO.left.x+22}px;bottom:${1080-(GEO.left.y+GEO.left.h)+22}px">SON GÜN 30 KASIM</div>` : "";
+   const lg = m==='two' ? LOGO_ON(GEO.rimg,logo(140))+`<div class="abs dlp" style="left:${GEO.left.x+22}px;bottom:${1080-(GEO.left.y+GEO.left.h)+22}px">BUGÜN GECE BİTİYOR</div>` : "";
    return `<div lang="tr" class="ad a1">${zebra()}${L.cells.join("")}<div class="tx" style="${box(L.text)}"><div class="inner">${BODY(p,m,o)}</div></div>${lg}</div>`;
  },
 
  /* ---------- A2 · NOW LIVE ---------- */
  A2:p=>{
    const m=modeOf(p), o={badge:`<span class="badge">%${p.pct}</span>`, logo:rlogo(150), twoName:true, center:true};
-   const strip=`<div class="strip">SON GÜN 30 KASIM <span>|</span> KAÇIRMA</div>`;
+   const strip=`<div class="strip">BUGÜN GECE BİTİYOR <span>|</span> KAÇIRMA</div>`;
    if(m==='three'){
      const G=GEO.three(552), cells=G.map((g,i)=>ph(p.imgs[i],g)).join("");
      return `<div lang="tr" class="ad a2">${strip}<div class="tx" style="${box({x:36,y:84,w:1008,h:444})}"><div class="inner">${BODY(p,m,{...o,logo:""})}</div></div>${cells}${LOGO_ON(G[2],logo(120))}</div>`;
@@ -377,7 +377,7 @@ const T = {
  /* ---------- B2 · STICKERS (P.E Nation) ---------- */
  B2old:p=>{
    const m=modeOf(p);
-   const strip=`<div class="strip">${Array(6).fill('<span>SON GÜN 30 KASIM</span>').join("")}</div>`;
+   const strip=`<div class="strip">${Array(6).fill('<span>BUGÜN GECE BİTİYOR</span>').join("")}</div>`;
    const bdg=`<span class="bdg">%${p.pct}</span>`;
    const stk=(x,y,fs)=>`<div class="stk lg" style="left:${x}px;top:${y}px;font-size:${fs}px;text-align:center">Barbarian<br>Black Friday</div>`;
    const meta=`<div class="stack" style="gap:8px">${NM(p)}${SET(p)}${PRB(p,bdg)}</div>`;
@@ -399,7 +399,7 @@ const T = {
  /* ---------- B3 · LOCKER (P.E Nation) ---------- */
  B3:p=>{
    const m=modeOf(p);
-   const strip=`<div class="strip">${Array(6).fill('<span>SON GÜN 30 KASIM</span>').join("")}</div>`;
+   const strip=`<div class="strip">${Array(6).fill('<span>BUGÜN GECE BİTİYOR</span>').join("")}</div>`;
    const bfs=(x,y,fs)=>`<div class="bfs" style="left:${x}px;top:${y}px;font-size:${fs}px">Barbarian<br>Black<br>Friday</div>`;
    const priceL=(x,y,fs)=>`<div class="blue" style="left:${x}px;top:${y}px;font-size:${fs}px">${p.new}<small><s>${p.old}</s></small>${p.set?`<br><span class="tk">Takım ${p.set}</span>`:""}<span class="pb" style="font-size:${Math.round(fs*.62)}px">%${p.pct}</span></div>`;
    const nameL=(x,y,fs)=>`<div class="blue" style="left:${x}px;top:${y}px;font-size:${fs}px;max-width:${1040-x}px;white-space:normal">${p.model}<br><span style="font-family:Archivo;font-weight:600;font-size:${fs>70?'.36em':'.5em'};display:inline-block;line-height:1.15">${p.piece}</span></div>`;
@@ -417,7 +417,7 @@ const T = {
  B4:p=>{
    const m=modeOf(p);
    const cb=`<span class="cb">%${p.pct}</span>`;
-   const fine=`<div class="fine dlb">SON GÜN 30 KASIM</div>`;
+   const fine=`<div class="fine dlb">BUGÜN GECE BİTİYOR</div>`;
    const o={badge:cb, logo:logo(140), hb:true, fine, twoName:true, center:true};
    if(m==='three'){
      const cells=GEO.three(552).map((g,i)=>ph(p.imgs[i],g)).join("");
@@ -441,7 +441,7 @@ function VAD(p,bs){
   const cells=G.map((g,i)=>ph(p.imgs[i],g)).join("");
   const g0=G[0], LG=`<div class="abs" style="left:${g0.x+22}px;top:${g0.y+g0.h-22-47}px">${logo(140)}</div>`;
   const BSL=bs?`<div class="abs fav a1f vbs" style="left:${G[G.length-1].x+G[G.length-1].w-22}px;top:${PY+22}px;transform:translateX(-100%)">BESTSELLER</div>`:'';
-  const head=`<div class="vb" style="top:${HY}px;height:${HH}px"><div class="vin" style="top:34px;width:650px"><div class="vh" style="width:650px;margin:0"><div class="fl w1" data-fit><span>BLACK FRIDAY</span></div><div class="fl w2 hi" data-fit><span>%60'A VARAN İNDİRİM</span></div></div></div><div class="abs vdl" style="right:30px;top:34px">SON GÜN<br>30 KASIM</div></div>`;
+  const head=`<div class="vb" style="top:${HY}px;height:${HH}px"><div class="vin" style="top:34px;width:650px"><div class="vh" style="width:650px;margin:0"><div class="fl w1" data-fit><span>BLACK FRIDAY</span></div><div class="fl w2 hi" data-fit><span>%60'A VARAN İNDİRİM</span></div></div></div><div class="abs vdl" style="right:30px;top:34px">BUGÜN GECE<br>BİTİYOR</div></div>`;
   const info=`<div class="vb" style="top:${BY}px"><div class="vin" style="top:26px"><div class="vnm" style="margin:0">${p.title}</div>${p.set?`<div class="vst">Takım ${p.set}</div>`:''}<div class="vpr"><s>${p.old}</s><b>${p.new}</b><span class="badge">%${p.pct}</span></div></div></div>`;
   return `<div lang="tr" class="ad a1 v">${VZ()}${head}${cells}${LG}${BSL}${info}</div>`;
 }
