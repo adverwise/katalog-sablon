@@ -441,7 +441,7 @@ function VAD(p,bs){
   const cells=G.map((g,i)=>ph(p.imgs[i],g)).join("");
   const g0=G[0], LG=`<div class="abs" style="left:${g0.x+22}px;top:${g0.y+g0.h-22-47}px">${logo(140)}</div>`;
   const BSL=bs?`<div class="abs fav a1f vbs" style="left:${G[G.length-1].x+G[G.length-1].w-22}px;top:${PY+22}px;transform:translateX(-100%)">BESTSELLER</div>`:'';
-  const head=`<div class="vb" style="top:${HY}px;height:${HH}px"><div class="vin" style="top:34px;width:650px"><div class="vh" style="width:650px;margin:0"><div class="fl w1" data-fit><span>BLACK FRIDAY</span></div><div class="fl w2 hi" data-fit><span>%60'A VARAN İNDİRİM</span></div></div></div><div class="abs vdl" style="right:30px;top:34px">BUGÜN GECE<br>BİTİYOR</div></div>`;
+  const head=`<div class="vb" style="top:${HY}px;height:${HH}px"><div class="vin" style="top:34px;width:580px"><div class="vh" style="width:580px;margin:0"><div class="fl w1" data-fit><span>BLACK FRIDAY</span></div><div class="fl w2 hi" data-fit><span>%60'A VARAN İNDİRİM</span></div></div></div><div class="abs vdl" style="right:30px;top:34px">BUGÜN GECE<br>BİTİYOR</div></div>`;
   const info=`<div class="vb" style="top:${BY}px"><div class="vin" style="top:26px"><div class="vnm" style="margin:0">${p.title}</div>${p.set?`<div class="vst">Takım ${p.set}</div>`:''}<div class="vpr"><s>${p.old}</s><b>${p.new}</b><span class="badge">%${p.pct}</span></div></div></div>`;
   return `<div lang="tr" class="ad a1 v">${VZ()}${head}${cells}${LG}${BSL}${info}</div>`;
 }
@@ -472,6 +472,10 @@ function fit(root){
     for(let k=0;k<3;k++){ const w=sp.offsetWidth; if(!w) break; fs=fs*target/w; el.style.fontSize=fs.toFixed(2)+"px"; }
     while(sp.offsetWidth>target && fs>8){ fs-=.5; el.style.fontSize=fs+"px"; }
   });
+  // 2'li düzen: ürün adı uzunsa takım fiyatı sığmıyor → takım fiyatını hiç gösterme (30 Kasım, Alp)
+  root.querySelectorAll(".nmset").forEach(n=>{ const st=n.querySelector(".st"); if(!st) return;
+    const box=n.parentElement.getBoundingClientRect(), r=st.getBoundingClientRect();
+    if(n.scrollWidth>n.clientWidth+1 || r.right>box.right+1) st.remove(); });
   // data-g: aynı gruptaki satırlar en küçüğün boyutunda (eşit yazı boyu)
   const gs={}; root.querySelectorAll(".fl[data-g]").forEach(el=>{(gs[el.dataset.g]=gs[el.dataset.g]||[]).push(el)});
   Object.values(gs).forEach(L=>{const m=Math.min(...L.map(l=>parseFloat(l.style.fontSize)||999)); L.forEach(l=>l.style.fontSize=m+"px")});
