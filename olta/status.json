@@ -1,0 +1,28 @@
+{
+ "brand": "oltâ",
+ "updated": "2026-12-05T20:19:12.621Z",
+ "template": "ce8fc6d1",
+ "seconds": 0,
+ "feeds": {
+  "net25": {
+   "url": "https://adverwise.github.io/katalog-sablon/olta/feeds/net25.xml",
+   "items": 0,
+   "failed": 0
+  },
+  "net15": {
+   "url": "https://adverwise.github.io/katalog-sablon/olta/feeds/net15.xml",
+   "items": 0,
+   "failed": 0
+  },
+  "tt-net25": {
+   "url": "https://adverwise.github.io/katalog-sablon/olta/feeds/tt-net25.xml",
+   "items": 0,
+   "failed": 0
+  },
+  "tt-net15": {
+   "url": "https://adverwise.github.io/katalog-sablon/olta/feeds/tt-net15.xml",
+   "items": 0,
+   "failed": 0
+  }
+ }
+}
