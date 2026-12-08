@@ -111,28 +111,85 @@ T.D = (p, logo) => {
 };
 
 // E · Hediye paketi: ürünler ekose kurdeleyle bağlanmış bir paketin içinde; üstte fiyonk.
-T.E = (p, logo) => {
+// E · Hediye paketi: ürünler ekose kurdeleyle bağlanmış bir paketin içinde; üstte fiyonk.
+// deco: illüstrasyon katmanı (E1 sticker, E2 çizgi, E3 kokulu dal + hediye etiketi). Çizimler yalnız kenar boşluklarına ve kurdele köşelerine gelir, fotoğrafların üstüne binmez.
+const ebase = (p, logo, deco = {}) => {
   const i = p.imgs;
   let m;
   if (i.length >= 3) m = `${ph(i[0], 'width:420px;height:100%;flex-shrink:0')}<div class="col">${ph(i[1], 'height:220px')}${ph(i[2], 'flex:1')}</div>`;
   else if (i.length === 2) m = `${ph(i[0], 'flex:1;height:100%')}${ph(i[1], 'flex:1;height:100%')}`;
   else m = `${ph(i[0], 'flex:1;height:100%')}`;
-  return `<div class="ad E">
+  return `<div class="ad E">${deco.back || ''}
   <div class="top"><span class="serif title">Hediye Rehberi</span><img class="logo-w" src="${logo}" style="height:40px" alt="oltâ"></div>
   <div class="box">
     <div class="media">${m}</div>
     <svg class="abs" style="inset:0" width="940" height="760" viewBox="0 0 888 660" preserveAspectRatio="none"><defs>${plaid('pl', '#7E0F15', '#3B0508')}</defs>
-      <path d="M18 34 Q14 18 34 16 L854 20 Q872 20 870 38 L866 628 Q866 644 848 644 L36 642 Q18 642 20 624Z" fill="none" stroke="url(#pl)" stroke-width="22"/>
-      <path d="M444 0 L444 660" stroke="url(#pl)" stroke-width="22" opacity="0"/></svg>
+      <path d="M18 34 Q14 18 34 16 L854 20 Q872 20 870 38 L866 628 Q866 644 848 644 L36 642 Q18 642 20 624Z" fill="none" stroke="url(#pl)" stroke-width="22"/></svg>
   </div>
   <svg class="abs" style="left:376px;top:70px" width="328" height="181" viewBox="0 0 272 150"><defs>${plaid('pl2', '#7E0F15', '#3B0508')}</defs>
     <path d="M130 70 C90 10 20 6 18 40 C16 76 90 84 130 74Z" fill="url(#pl2)"/><path d="M142 70 C182 10 252 6 254 40 C256 76 182 84 142 74Z" fill="url(#pl2)"/>
     <path d="M128 76 L96 148 L118 136 L136 80Z M144 76 L176 148 L154 136 L136 80Z" fill="url(#pl2)"/><rect x="120" y="58" width="32" height="30" rx="9" fill="#5E0A10"/></svg>
-  <div class="foot">
+  ${deco.front || ''}
+  ${deco.foot || `<div class="foot">
     <div class="left"><span class="name">${esc(p.name)}</span><span style="font-weight:700;font-size:15px;letter-spacing:4px;color:#C9DCC9">925 AYAR GÜMÜŞ</span></div>
     <div class="right">${price(p)}</div>
-  </div></div>`;
+  </div>`}</div>`;
 };
+T.E = (p, logo) => ebase(p, logo);
+
+/* çizgi illüstrasyonlar (krem, ince çizgi) */
+const L = {
+  holly: (s, c = '#F3E6CF') => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"><path d="M50 52 C40 40 22 44 12 30 C20 30 22 24 20 18 C30 26 40 22 46 30 C44 36 50 44 50 52Z"/><path d="M50 52 C60 40 78 44 88 30 C80 30 78 24 80 18 C70 26 60 22 54 30 C56 36 50 44 50 52Z"/><circle cx="44" cy="60" r="6"/><circle cx="56" cy="60" r="6"/><circle cx="50" cy="70" r="6"/></svg>`,
+  star: (s, c = '#F3E6CF') => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="3"><path d="M50 6 L58 42 L94 50 L58 58 L50 94 L42 58 L6 50 L42 42Z"/></svg>`,
+  snow: (s, c = '#F3E6CF') => S.snow(s, c),
+  cane: (s, c = '#F3E6CF') => `<svg width="${s * .6}" height="${s}" viewBox="0 0 60 100" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M18 96 L18 30 C18 8 48 8 48 28"/><path d="M12 42 L24 34 M12 58 L24 50 M12 74 L24 66 M12 90 L24 82"/></svg>`,
+  pine: (s, c = '#F3E6CF') => `<svg width="${s}" height="${s * .5}" viewBox="0 0 100 50" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"><path d="M4 46 C30 30 60 18 96 6"/>${[14,26,38,50,62,74,86].map((x,k)=>{const y=46-x*.42;return `<path d="M${x} ${y} l-6 -12 M${x} ${y} l10 6"/>`}).join('')}</svg>`,
+  ornament: (s, c = '#F3E6CF') => `<svg width="${s}" height="${s * 1.3}" viewBox="0 0 100 130" fill="none" stroke="${c}" stroke-width="3"><line x1="50" y1="0" x2="50" y2="28"/><rect x="40" y="28" width="20" height="12" rx="2"/><circle cx="50" cy="80" r="40"/><path d="M14 70 Q50 86 86 70 M12 90 Q50 106 88 90"/></svg>`,
+};
+/* dolu yeşil dal + kırmızı meyve (gerçekçi çizim) */
+const sprig = (s, flip = false) => `<svg width="${s}" height="${s}" viewBox="0 0 160 160" style="${flip ? 'transform:scaleX(-1)' : ''}">
+  ${[[20,140,-40],[40,118,-25],[60,96,-50],[78,74,-20],[100,52,-45],[120,30,-30]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0 L40 -4 L0 4Z" fill="#2F6B47"/><path d="M0 0 L36 10 L0 6Z" fill="#3E8A5B"/></g>`).join('')}
+  <path d="M10 150 C50 110 90 70 140 20" stroke="#5A3A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M70 92 C56 70 30 76 20 60 C34 60 34 50 32 42 C46 54 62 48 70 62 Z" fill="#2F6B47"/><path d="M76 92 C92 74 116 82 128 66 C114 64 114 54 118 46 C102 56 88 50 80 64 Z" fill="#3E8A5B"/>
+  <circle cx="68" cy="100" r="9" fill="#C8202B"/><circle cx="84" cy="98" r="9" fill="#C8202B"/><circle cx="76" cy="112" r="9" fill="#A5161F"/>
+  <circle cx="65" cy="97" r="2.5" fill="#fff" opacity=".7"/><circle cx="81" cy="95" r="2.5" fill="#fff" opacity=".7"/></svg>`;
+
+// E1 · sticker: TMint tarzı düz renkli sticker çizimler köşelerde (kurdele köşelerine biner, fotoğraflara binmez)
+T.E1 = (p, logo) => ebase(p, logo, { front: `
+  <div class="abs" style="left:14px;top:96px;transform:rotate(-14deg)">${S.wreath(120)}</div>
+  <div class="abs" style="left:944px;top:820px;transform:rotate(10deg)">${S.gift(112)}</div>
+  <div class="abs" style="left:20px;top:830px;transform:rotate(-10deg)">${S.bell(100)}</div>
+  <div class="abs" style="left:958px;top:110px;transform:rotate(14deg)">${S.star(84)}</div>
+  <div class="abs" style="left:450px;top:30px">${S.snow(36)}</div>
+  <div class="abs" style="left:720px;top:30px">${S.star(40, '#FF9BC6')}</div>` });
+
+// E2 · çizgi: krem ince çizgi illüstrasyonlar arka planda serpiştirilmiş (zarif, Claudia Rodriguez havası)
+T.E2 = (p, logo) => ebase(p, logo, { back: `
+  <div class="abs" style="left:450px;top:28px;opacity:.9">${L.star(34)}</div>
+  <div class="abs" style="left:720px;top:18px;opacity:.9">${L.ornament(46)}</div>
+  <div class="abs" style="left:830px;top:34px;opacity:.9">${L.snow(30)}</div>
+  <div class="abs" style="left:8px;top:300px;opacity:.85">${L.cane(70)}</div>
+  <div class="abs" style="left:1018px;top:420px;opacity:.85">${L.star(46)}</div>
+  <div class="abs" style="left:1012px;top:240px;opacity:.85">${L.snow(50)}</div>
+  <div class="abs" style="left:14px;top:600px;opacity:.85">${L.snow(40)}</div>
+  <div class="abs" style="left:420px;top:930px;opacity:.9">${L.pine(140)}</div>
+  <div class="abs" style="left:600px;top:950px;opacity:.9">${L.holly(70)}</div>`,
+  front: `<div class="abs" style="left:900px;top:820px;transform:rotate(-8deg)">${L.holly(120)}</div>` });
+
+// E3 · dal + hediye etiketi: kurdele köşelerinde gerçekçi kokulu dal ve kırmızı meyve; fiyat fiyonktan sarkan hediye etiketinde
+T.E3 = (p, logo) => ebase(p, logo, {
+  front: `
+  <div class="abs" style="left:-6px;top:96px">${sprig(190)}</div>
+  <div class="abs" style="left:896px;top:96px">${sprig(190, true)}</div>
+  <div class="abs" style="left:-4px;top:770px;transform:rotate(-90deg)">${sprig(160)}</div>
+  <div class="abs" style="left:450px;top:30px">${L.star(30)}</div><div class="abs" style="left:740px;top:22px">${L.snow(34)}</div>`,
+  foot: `<div class="foot" style="align-items:center">
+    <div class="left"><span class="name">${esc(p.name)}</span><span style="font-weight:700;font-size:15px;letter-spacing:4px;color:#C9DCC9">925 AYAR GÜMÜŞ</span></div>
+    <div style="position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:2px;background:#F3E6CF;color:#1E4631;padding:16px 30px 16px 58px;clip-path:polygon(36px 0,100% 0,100% 100%,36px 100%,0 50%);transform:rotate(-3deg)">
+      <span style="position:absolute;left:24px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#1E4631"></span>
+      ${p.old ? `<span class="old" style="color:#1E4631">${esc(p.old)}</span>` : ''}<span class="now" style="font-size:50px">${esc(p.now)}</span></div>
+  </div>
+  <svg class="abs" style="left:700px;top:880px" width="200" height="80"><path d="M10 6 C60 40 120 60 190 62" stroke="#7E0F15" stroke-width="4" fill="none"/></svg>` });
 
 // F · Ağaç süsleri: üstte çam dalı; ürün kartları süs gibi iplerle sarkar (ortadaki en uzun).
 T.F = (p, logo) => {
