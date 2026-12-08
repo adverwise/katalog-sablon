@@ -33,6 +33,17 @@ Bir markanın üretimi hata verirse o markanın önceki yayını aynen korunur, 
 | `barbarian/feeds/b1-bestseller.xml` | B1 Tiger · BESTSELLER | `brands/barbarian/bestsellers.json` (33 ürün-renk) |
 | `barbarian/feeds/b2-bestseller.xml` | B2 Now Live · BESTSELLER | aynı |
 
+### Powder Shop · Yılbaşı Hediye Seçkisi 2026 (31 Aralık'ta kapanır)
+
+| Feed | Şablon | Ürünler |
+|---|---|---|
+| `powdershop/feeds/yilbasi.xml` | Y · Yılbaşı v3 · A · Pul ve Etiket | ikas "Yılbaşı Hediye Seçkisi" kategorisi; stoktaki her renk ayrı kart, rengin stoktaki tüm bedenleri feed'de (aynı görsel) |
+
+- Kaynak: ikas varyant CSV'si (renk/beden) + kategori için ikas parent XML'i (`source.categoryFeed`).
+- İndirimli ürün: eski fiyat çizili + yeni fiyat + -%X; indirimsiz: tek fiyat. `custom_label_0` = `indirimli` / `indirimsiz`.
+- `item_group_id` = ikas ürün ID'si + renk (Meta renkleri ayrı kart gösterir). Görseller ikas'ın 1950px JPEG'i (webp fazla sıkıştırılmış).
+- Crab Grab eldiven/mitt'lerde 3. görsel (beden tablosu) kullanılmaz. Görseli olmayan ürün girmez.
+
 ## Kurallar (Barbarian)
 
 - Feed'e sadece **stokta + indirimli** varyantlar girer; stoğa gelen ürün bir sonraki saatte kendiliğinden girer. Etekler girmez.
