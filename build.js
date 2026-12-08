@@ -211,7 +211,7 @@ async function buildBrand(slug, browser) {
 }
 
 (async () => {
-  const slugs = ONLY ? [ONLY] : fs.readdirSync(path.join(__dirname, 'brands')).filter((d) => fs.existsSync(path.join(__dirname, 'brands', d, 'brand.js')));
+  const slugs = ONLY ? ONLY.split(',').map((s) => s.trim()).filter(Boolean) : fs.readdirSync(path.join(__dirname, 'brands')).filter((d) => fs.existsSync(path.join(__dirname, 'brands', d, 'brand.js')));
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
