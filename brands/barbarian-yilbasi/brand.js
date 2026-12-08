@@ -76,10 +76,10 @@ module.exports = {
   maxImgs: 5, // sağ alt için en iyi görseli seçebilmek adına 5 görsel (sağ üst = 3. görsel)
   template: path.join(__dirname, 'template.html'),
   logo: path.join(__dirname, 'assets', 'logo.png'),
-  prepare: (items) => ({ setPrice: buildSetPrices(items), colors: buildColors(items), pair: buildPairs(items), byHandle: (h) => { const x = items.find((i) => i.handle === h && i.images.length); return x ? x.images[0].replace(/width=1080/, 'width=1600') : null; } }),
+  // Tek feed; Meta'da ürün setleri custom_label_0 ile ayrılır: takim = takım parçaları, elbise = kış elbiseleri
+  prepare: (items) => { for (const it of items) { if (isWinterDress(it)) it.custom_label_0 = 'elbise'; else if (isSetPiece(it)) it.custom_label_0 = 'takim'; } return ({ setPrice: buildSetPrices(items), colors: buildColors(items), pair: buildPairs(items), byHandle: (h) => { const x = items.find((i) => i.handle === h && i.images.length); return x ? x.images[0].replace(/width=1080/, 'width=1600') : null; } }); },
   feeds: [
-    { key: 'x1-takimlar', template: 'X1', title: 'Gifting Season · Takım parçaları', select: isSetPiece },
-    { key: 'x2-elbiseler', template: 'X1', title: 'Gifting Season · Kış elbiseleri', select: isWinterDress },
+    { key: 'yilbasi', template: 'X1', title: 'Gifting Season · Takım parçaları + kış elbiseleri', select: (it) => isSetPiece(it) || isWinterDress(it) },
   ],
   // Yakın plan kırpmalarda netlik için kaynağı 1600px iste (ortak motor 1080 istiyor)
   images: (it) => it.images.map((u) => u.replace(/width=1080/, 'width=1600')),
