@@ -1,0 +1,159 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<!-- oltâ · Yılbaşı 2027 hediye rehberi katalog şablonu (taslaklar A, B, C), 1080×1080.
+     Motor bu sayfayı ürün başına açar: window.__CTX = {logo, key, p}; p = {name, cat, now, old, imgs}.
+     old boşsa indirim yok, yalnız güncel fiyat görünür; indirim sitede fiyata yansıyınca üstü çizili eski fiyat da çıkar.
+     Görsel düzeni Black Friday'deki gibi: büyük alanda silver (charm'da silver kolye), küçükte gold, sonra takılı görsel. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Instrument+Serif:ital@0;1&display=block">
+<style>
+html,body{margin:0;padding:0;width:1080px;height:1080px;overflow:hidden;background:#fff}
+*{box-sizing:border-box}
+.ad{width:1080px;height:1080px;font-family:Arimo,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.img{background:#F4F4F4;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.media{display:flex;gap:24px}
+.col{flex-grow:1;display:flex;flex-direction:column;gap:24px;min-width:0}
+.name{font-size:36px;line-height:1.15;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.old{color:#999;text-decoration:line-through}
+
+/* ===== A · Hediye etiketi: beyaz zemin, siyah üst şerit, fiyat ipe asılı hediye etiketinde ===== */
+.A{background:#fff;color:#000;display:flex;flex-direction:column}
+.A .head{height:214px;flex-shrink:0;background:#000;color:#fff;padding:34px 48px 0}
+.A .eyebrow{display:flex;justify-content:space-between;font-weight:700;font-size:22px;letter-spacing:8px;line-height:30px}
+.A .eyebrow .r{color:#C9A227}
+.A .big{display:block;font-weight:700;font-size:96px;line-height:1;letter-spacing:-2px;margin-top:22px;white-space:nowrap;width:max-content}
+.A .media{height:600px;margin:24px 48px 0;flex-shrink:0}
+.A .foot{flex-grow:1;margin:0 48px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:34px;position:relative}
+.A .left{display:flex;flex-direction:column;gap:10px;min-width:0;flex-grow:1}
+.A .logo{height:40px;width:auto;align-self:flex-start}
+.A .cat{font-weight:700;font-size:15px;letter-spacing:5px;color:#666}
+/* etiket: sola sivri hediye etiketi, delik ve yukarı çıkan ip */
+.A .tag{position:relative;flex-shrink:0;align-self:flex-end;background:#C41A1F;color:#fff;padding:18px 34px 18px 64px;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%);display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.A .tag::before{content:'';position:absolute;left:24px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#fff}
+.A .tag .lbl{font-weight:700;font-size:14px;letter-spacing:4px;opacity:.85}
+.A .tag .now{font-weight:700;font-size:54px;line-height:1;letter-spacing:-1px;white-space:nowrap}
+.A .tag .old{color:rgba(255,255,255,.7);font-size:22px}
+.A .string{position:absolute;right:0;bottom:0;pointer-events:none}
+
+/* ===== B · Kurdele: koyu kırmızı zemin, beyaz kart, kartın üstünden geçen beyaz kurdele ===== */
+.B{background:#8E1418;color:#fff}
+.B .top{position:absolute;left:48px;right:48px;top:40px;display:flex;justify-content:space-between;align-items:flex-start}
+.B .top .eyebrow{font-weight:700;font-size:22px;letter-spacing:8px;line-height:30px}
+.B .top .yr{font-weight:700;font-size:22px;letter-spacing:8px;line-height:30px;color:#F0C9A0}
+.B .big{position:absolute;left:48px;top:84px;font-weight:700;font-size:92px;line-height:1;letter-spacing:-2px;white-space:nowrap;width:max-content}
+.B .card{position:absolute;left:48px;right:48px;top:212px;bottom:48px;background:#fff;color:#000;padding:24px 24px 0;display:flex;flex-direction:column}
+.B .media{height:560px;flex-shrink:0}
+.B .foot{flex-grow:1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 8px}
+.B .left{display:flex;flex-direction:column;gap:8px;min-width:0}
+.B .logo{height:36px;width:auto;align-self:flex-start}
+.B .name{font-size:34px}
+.B .right{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0}
+.B .right .lbl{font-weight:700;font-size:14px;letter-spacing:4px;color:#8E1418}
+.B .right .now{font-weight:700;font-size:56px;line-height:1;letter-spacing:-1px;white-space:nowrap}
+.B .right .old{font-size:22px}
+/* kurdele: kartın sağ üst köşesinde çapraz bant + fiyonk */
+.B .ribbon{position:absolute;right:48px;top:212px;width:200px;height:200px;overflow:hidden;pointer-events:none}
+.B .ribbon span{position:absolute;right:-64px;top:40px;width:300px;transform:rotate(45deg);background:#C9A227;color:#000;text-align:center;font-weight:700;font-size:16px;letter-spacing:5px;line-height:46px}
+
+/* ===== C · Editoryal: krem zemin, serif başlık, dergi düzeni ===== */
+.C{background:#F3EFE8;color:#111}
+.C .top{position:absolute;left:48px;right:48px;top:36px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:14px}
+.C .top .logo{height:38px;width:auto}
+.C .top .meta{font-weight:700;font-size:17px;letter-spacing:6px}
+.C .big{position:absolute;left:44px;top:100px;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:132px;line-height:1;letter-spacing:-2px;white-space:nowrap}
+.C .big b{font-style:normal;font-weight:400}
+.C .media{position:absolute;left:48px;right:48px;top:262px;height:620px}
+.C .foot{position:absolute;left:48px;right:48px;bottom:36px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.C .left{display:flex;flex-direction:column;gap:6px;min-width:0}
+.C .cat{font-weight:700;font-size:15px;letter-spacing:5px;color:#8E1418}
+.C .name{font-size:38px}
+.C .right{display:flex;align-items:baseline;gap:16px;flex-shrink:0;white-space:nowrap}
+.C .right .now{font-weight:700;font-size:56px;line-height:1;letter-spacing:-1px}
+.C .right .old{font-size:24px}
+.C .stamp{position:absolute;right:62px;top:214px;width:150px;height:150px;border-radius:50%;background:#8E1418;color:#F3EFE8;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;letter-spacing:3px;line-height:1.35;transform:rotate(-10deg);z-index:2}
+</style></head>
+<body>
+<script>
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Görsel düzeni görsel sayısına göre (Black Friday'deki kurallar): 3 → solda silver, sağda küçük gold ve büyük takılı görsel · 2 → iki eşit parça · 1 → tek görsel
+function media(imgs, W, H, L) {
+  const G = 24, small = Math.round(H * 0.3), big = H - small - G, half = (W - G) / 2;
+  const im = (u, st = '') => `<div class="img" style="${st}"><img crossorigin="anonymous" src="${esc(u)}"></div>`;
+  if (imgs.length >= 3) return im(imgs[0], `width:${L}px;height:${H}px;flex-shrink:0`) +
+    `<div class="col">${im(imgs[1], `height:${small}px`)}${im(imgs[2], `height:${big}px`)}</div>`;
+  if (imgs.length === 2) return im(imgs[0], `width:${half}px;height:${H}px`) + im(imgs[1], `width:${half}px;height:${H}px`);
+  return `<div class="img" style="width:${W}px;height:${H}px;background:#fff"><img crossorigin="anonymous" src="${esc(imgs[0])}" style="object-fit:contain"></div>`;
+}
+const oldHtml = (p) => p.old ? `<span class="old">${esc(p.old)}</span>` : '';
+
+const T = {
+  A: (p, logo) => `<div class="ad A">
+  <div class="head">
+    <div class="eyebrow"><span>YILBAŞI 2027</span><span class="r">925 AYAR GÜMÜŞ</span></div>
+    <span class="big">HEDİYE REHBERİ</span>
+  </div>
+  <div class="media">${media(p.imgs, 984, 600, 520)}</div>
+  <div class="foot">
+    <div class="left"><img class="logo" src="${logo}" alt="oltâ"><span class="name">${esc(p.name)}</span></div>
+    <div class="tag"><span class="lbl">HEDİYE ÖNERİSİ</span>${p.old ? oldHtml(p) : ''}<span class="now">${esc(p.now)}</span></div>
+  </div>
+</div>`,
+  B: (p, logo) => `<div class="ad B">
+  <div class="top"><span class="eyebrow">YILBAŞI İÇİN</span><span class="yr">2027</span></div>
+  <span class="big">HEDİYE REHBERİ</span>
+  <div class="card">
+    <div class="media">${media(p.imgs, 936, 560, 496)}</div>
+    <div class="foot">
+      <div class="left"><img class="logo" src="${logo}" alt="oltâ"><span class="name">${esc(p.name)}</span></div>
+      <div class="right"><span class="lbl">${p.old ? 'YILBAŞI FİYATI' : '925 AYAR GÜMÜŞ'}</span>${oldHtml(p)}<span class="now">${esc(p.now)}</span></div>
+    </div>
+  </div>
+  <div class="ribbon"><span>HEDİYE</span></div>
+</div>`,
+  C: (p, logo) => `<div class="ad C">
+  <div class="top"><img class="logo" src="${logo}" alt="oltâ"><span class="meta">YILBAŞI 2027</span></div>
+  <span class="big">Hediye Rehberi</span>
+  <div class="stamp">925<br>AYAR<br>GÜMÜŞ</div>
+  <div class="media">${media(p.imgs, 984, 620, 520)}</div>
+  <div class="foot">
+    <div class="left"><span class="cat">${esc(p.cat)}</span><span class="name">${esc(p.name)}</span></div>
+    <div class="right">${oldHtml(p)}<span class="now">${esc(p.now)}</span></div>
+  </div>
+</div>`,
+};
+
+// Düz zeminli ürün çekimi kırpılmadan sığdırılır, boşluk kendi zemin rengiyle dolar (Black Friday şablonundan)
+function plainBackground(img) {
+  try {
+    const N = 48, c = document.createElement('canvas'); c.width = c.height = N;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, N, N);
+    g.drawImage(img, 0, 0, N, N);
+    const d = g.getImageData(0, 0, N, N).data, px = [];
+    for (let i = 0; i < N; i++) for (const [x, y] of [[i, 0], [i, N - 1], [0, i], [N - 1, i]]) {
+      const k = (y * N + x) * 4; px.push([d[k], d[k + 1], d[k + 2]]);
+    }
+    const med = [0, 1, 2].map((ch) => px.map((p) => p[ch]).sort((a, b) => a - b)[px.length >> 1]);
+    const near = px.filter((p) => Math.abs(p[0] - med[0]) + Math.abs(p[1] - med[1]) + Math.abs(p[2] - med[2]) < 30).length;
+    return near / px.length > 0.9 ? `rgb(${med.join(',')})` : null;
+  } catch { return null; }
+}
+
+(async () => {
+  const { key, p, logo } = window.__CTX;
+  document.body.innerHTML = T[key](p, logo);
+  await document.fonts.ready;
+  // Büyük başlığı içerik genişliğine (984px) oturt
+  const big = document.querySelector('.big');
+  if (big && key !== 'C') { const w = big.getBoundingClientRect().width; big.style.fontSize = (parseFloat(getComputedStyle(big).fontSize) * 984 / w) + 'px'; }
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  for (const img of document.querySelectorAll('.img img')) {
+    const bg = img.naturalWidth && plainBackground(img);
+    if (bg) { img.style.objectFit = 'contain'; img.parentElement.style.background = bg; }
+  }
+  window.__BROKEN = [...document.images].filter(i => !i.naturalWidth).map(i => i.src.slice(0, 120));
+  window.__READY = true;
+})();
+</script>
+</body></html>
