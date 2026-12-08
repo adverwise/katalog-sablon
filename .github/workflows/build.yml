@@ -45,11 +45,15 @@ jobs:
         run: git clone --depth 1 --branch gh-pages "https://github.com/${{ github.repository }}.git" prev || mkdir -p prev
 
       - name: Render + feed üret
+        # Aktif kampanyası olan marka. Barbarian ve Olta'nın Black Friday kampanyası bitti: onların son yayını
+        # aynen taşınır (yeniden üretilmez). Elle çalıştırırken marka girilirse o marka üretilir.
         env:
+          ACTIVE: powdershop
           PAGES_BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: |
-          if [ -n "${{ inputs.brand }}" ]; then
-            node build.js --brand "${{ inputs.brand }}" --prev prev --out site
+          B="${{ inputs.brand }}"; [ -z "$B" ] && B="$ACTIVE"
+          if [ -n "$B" ]; then
+            node build.js --brand "$B" --prev prev --out site
             # tek marka üretildiyse diğer markaların önceki yayınını aynen taşı
             for d in prev/*/; do b=$(basename "$d"); [ -e "site/$b" ] || cp -r "$d" "site/$b"; done
           else
