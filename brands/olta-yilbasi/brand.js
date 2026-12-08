@@ -140,9 +140,10 @@ module.exports = {
   images,
   requireDiscount: false,
   feeds: [
-    { key: 'A', template: 'A', title: 'Taslak A', select: select() },
-    { key: 'B', template: 'B', title: 'Taslak B', select: select() },
-    { key: 'C', template: 'C', title: 'Taslak C', select: select() },
+    { key: 'D', template: 'D', title: 'Çalışma D', select: select() },
+    { key: 'E', template: 'E', title: 'Çalışma E', select: select() },
+    { key: 'F', template: 'F', title: 'Çalışma F', select: select() },
+    { key: 'G', template: 'G', title: 'Çalışma G', select: select() },
   ],
   toProduct,
   _internals: { baseName, tl, groupOf: (it) => groupOf(it) },
