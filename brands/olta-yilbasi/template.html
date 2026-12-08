@@ -121,7 +121,7 @@ const ebase = (p, logo, deco = {}) => {
   else if (i.length === 2) m = `${ph(i[0], 'flex:1;height:100%')}${ph(i[1], 'flex:1;height:100%')}`;
   else m = `${ph(i[0], 'flex:1;height:100%')}`;
   return `<div class="ad E">${deco.back || ''}
-  <div class="top"><span class="title">HEDİYE REHBERİ</span>${deco.noLogo ? '' : `<img class="logo-w" src="${logo}" style="height:40px" alt="oltâ">`}</div>
+  <div class="top">${deco.noTitle ? '' : '<span class="title">HEDİYE REHBERİ</span>'}${deco.noLogo ? '' : `<img class="logo-w" src="${logo}" style="height:40px" alt="oltâ">`}</div>
   <div class="box">
     <div class="media">${m}</div>
     <svg class="abs" style="inset:0" width="940" height="690" viewBox="0 0 888 660" preserveAspectRatio="none"><defs>${plaid('pl', '#7E0F15', '#3B0508')}</defs>
@@ -223,6 +223,8 @@ const giftCard = (p) => {
   </div>
   <svg class="abs" style="left:120px;top:870px" width="90" height="120" viewBox="0 0 90 120"><path d="M40 0 C52 34 30 64 52 111" stroke="#7E0F15" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M40 0 C52 34 30 64 52 111" stroke="#B3303A" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg>`;
 };
+// EB · yalnız zemin, paket ve görseller (yazı, damga, ad ve fiyat yok)
+T.EB = (p, logo) => ebase(p, logo, { noLogo: true, noTitle: true, foot: ' ' });
 T.ES = (p, logo) => ebase(p, logo, { noLogo: true, front: `<div class="abs" style="left:872px;top:26px">${stamp(logo, 168)}</div>`, foot: giftCard(p) });
 
 // E1 · sticker: TMint tarzı düz renkli sticker çizimler köşelerde (kurdele köşelerine biner, fotoğraflara binmez)

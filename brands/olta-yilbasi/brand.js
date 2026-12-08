@@ -144,6 +144,7 @@ module.exports = {
     { key: 'E1', template: 'E1', title: 'Çalışma E1', select: select() },
     { key: 'E2', template: 'E2', title: 'Çalışma E2', select: select() },
     { key: 'E3', template: 'E3', title: 'Çalışma E3', select: select() },
+    { key: 'EB', template: 'EB', title: 'Sade', select: select() },
     { key: 'ES', template: 'ES', title: 'Damga', select: select() },
     { key: 'E7', template: 'E7', title: 'Fikir 7', select: select() },
   ],
