@@ -154,6 +154,39 @@ const sprig = (s, flip = false) => `<svg width="${s}" height="${s}" viewBox="0 0
   <circle cx="68" cy="100" r="9" fill="#C8202B"/><circle cx="84" cy="98" r="9" fill="#C8202B"/><circle cx="76" cy="112" r="9" fill="#A5161F"/>
   <circle cx="65" cy="97" r="2.5" fill="#fff" opacity=".7"/><circle cx="81" cy="95" r="2.5" fill="#fff" opacity=".7"/></svg>`;
 
+// E7 · zeminde ekose doku: koyu yeşil-bordo ince tartan zemin; ürünler krem kartta; kurdele düz bordo saten (parlak geçişli).
+const tartanBg = `background-color:#1C3F2C;background-image:
+  repeating-linear-gradient(90deg, rgba(126,15,21,.55) 0 46px, transparent 46px 120px, rgba(126,15,21,.35) 120px 128px, transparent 128px 180px),
+  repeating-linear-gradient(0deg, rgba(126,15,21,.55) 0 46px, transparent 46px 120px, rgba(126,15,21,.35) 120px 128px, transparent 128px 180px),
+  repeating-linear-gradient(90deg, transparent 0 82px, rgba(243,230,207,.16) 82px 84px, transparent 84px 180px),
+  repeating-linear-gradient(0deg, transparent 0 82px, rgba(243,230,207,.16) 82px 84px, transparent 84px 180px),
+  repeating-linear-gradient(45deg, rgba(0,0,0,.10) 0 2px, transparent 2px 5px);`;
+T.E7 = (p, logo) => {
+  const i = p.imgs;
+  let m;
+  if (i.length >= 3) m = `${ph(i[0], 'width:420px;height:100%;flex-shrink:0')}<div class="col">${ph(i[1], 'height:220px')}${ph(i[2], 'flex:1')}</div>`;
+  else if (i.length === 2) m = `${ph(i[0], 'flex:1;height:100%')}${ph(i[1], 'flex:1;height:100%')}`;
+  else m = `${ph(i[0], 'flex:1;height:100%')}`;
+  const satin = `<linearGradient id="sat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A3161E"/><stop offset=".45" stop-color="#7E0F15"/><stop offset="1" stop-color="#5A0A0F"/></linearGradient>`;
+  return `<div class="ad E" style="${tartanBg}">
+  <div class="abs" style="left:70px;top:140px;width:940px;height:760px;background:#F4EEE4;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.35)"></div>
+  <div class="top"><span class="serif title" style="text-shadow:0 2px 10px rgba(0,0,0,.4)">Hediye Rehberi</span><img class="logo-w" src="${logo}" style="height:40px" alt="oltâ"></div>
+  <div class="box">
+    <div class="media" style="inset:40px">${m}</div>
+    <svg class="abs" style="inset:0" width="940" height="760" viewBox="0 0 940 760"><defs>${satin}</defs>
+      <rect x="11" y="11" width="918" height="738" rx="8" fill="none" stroke="#7E0F15" stroke-width="20"/>
+      <rect x="11" y="6" width="918" height="6" fill="#B82A31" opacity=".6"/></svg>
+  </div>
+  <svg class="abs" style="left:380px;top:62px" width="320" height="200" viewBox="0 0 272 170"><defs>${satin}<linearGradient id="sat2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C02630"/><stop offset=".5" stop-color="#7E0F15"/><stop offset="1" stop-color="#4A070B"/></linearGradient></defs>
+    <path d="M130 74 C92 8 14 4 12 42 C10 80 90 90 130 78Z" fill="url(#sat2)"/><path d="M142 74 C180 8 258 4 260 42 C262 80 182 90 142 78Z" fill="url(#sat2)"/>
+    <path d="M122 66 C96 30 50 28 40 44 C70 40 100 54 122 74Z M150 66 C176 30 222 28 232 44 C202 40 172 54 150 74Z" fill="#E0505A" opacity=".35"/>
+    <path d="M128 80 L92 166 L116 152 L138 84Z M144 80 L180 166 L156 152 L134 84Z" fill="url(#sat)"/><rect x="118" y="60" width="36" height="32" rx="10" fill="#6A0B11"/><rect x="122" y="64" width="28" height="8" rx="4" fill="#B82A31" opacity=".6"/></svg>
+  <div class="foot">
+    <div class="left"><span class="name" style="text-shadow:0 2px 8px rgba(0,0,0,.45)">${esc(p.name)}</span><span style="font-weight:700;font-size:15px;letter-spacing:4px;color:#E5D8BF">925 AYAR GÜMÜŞ</span></div>
+    <div class="right" style="text-shadow:0 2px 8px rgba(0,0,0,.45)">${price(p)}</div>
+  </div></div>`;
+};
+
 // E1 · sticker: TMint tarzı düz renkli sticker çizimler köşelerde (kurdele köşelerine biner, fotoğraflara binmez)
 T.E1 = (p, logo) => ebase(p, logo, { front: `
   <div class="abs" style="left:14px;top:96px;transform:rotate(-14deg)">${S.wreath(120)}</div>
