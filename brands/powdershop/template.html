@@ -57,7 +57,7 @@ function ad(V, logo) {
       <img src="${esc(V["bLogo"])}" alt="${esc(V["p.brand"])}" style="max-width: 84px; max-height: 58px; display: block">
     ` : ""}
     ${V["noLogo"] ? `
-      <span style="font-family: Satoshi, sans-serif; font-weight: 900; font-size: 18px; line-height: 1.05; letter-spacing: 0.02em; text-transform: uppercase; color: #FAF3E6">${esc(V["p.brand"])}</span>
+      <span lang="en" style="font-family: Satoshi, sans-serif; font-weight: 900; font-size: 18px; line-height: 1.05; letter-spacing: 0.02em; text-transform: uppercase; color: #FAF3E6">${esc(V["p.brand"])}</span>
     ` : ""}
   </div>
   <div style="position: absolute; left: 52px; top: 34px; display: flex; flex-direction: column">
@@ -93,7 +93,7 @@ function ad(V, logo) {
   <div style="position: absolute; left: 52px; top: 814px; width: 976px; height: 146px; transform: rotate(-1deg); background: #FAF3E6; color: #0E0E0E; border-radius: 75px 18px 18px 75px; box-sizing: border-box; padding: 0 36px 0 150px; display: flex; align-items: center; gap: 28px">
     <svg width="112" height="112" viewBox="0 0 110 110" aria-hidden="true" style="position: absolute; left: 24px; top: 15px"><g stroke="#8E1820" stroke-width="2.5" stroke-linejoin="round"><rect x="20" y="52" width="70" height="48" rx="3" fill="#C8102E"></rect><rect x="20" y="52" width="70" height="8" fill="#8E1820" stroke="none" opacity="0.35"></rect><rect x="13" y="36" width="84" height="18" rx="3" fill="#C8102E"></rect></g><g fill="#1F6B3A" stroke="#14492A" stroke-width="2" stroke-linejoin="round"><rect x="48.5" y="36" width="13" height="64"></rect><path d="M55 36 C 44 14, 22 14, 26 28 C 29 37, 44 38, 55 36 Z"></path><path d="M55 36 C 66 14, 88 14, 84 28 C 81 37, 66 38, 55 36 Z"></path><path d="M52 37 C 46 44, 40 48, 34 50 L 42 52 C 47 48, 51 43, 54 38 Z"></path><path d="M58 37 C 64 44, 70 48, 76 50 L 68 52 C 63 48, 59 43, 56 38 Z"></path><rect x="49" y="29" width="12" height="11" rx="4"></rect></g></svg>
     <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
-      <span style="font-family: Satoshi, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #B3202A">${esc(V["p.brand"])}</span>
+      <span lang="en" style="font-family: Satoshi, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #B3202A">${esc(V["p.brand"])}</span>
       <span style="font-family: Satoshi, sans-serif; font-weight: 900; font-size: 32px; line-height: 1.08; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">${esc(V["p.name"])}</span>
       ${V["p.hasSub"] ? `
         <span style="font-size: 15px; font-weight: 500; color: #6B655B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">${esc(V["p.sub"])}</span>

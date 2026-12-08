@@ -1,9 +1,9 @@
 // Powder Shop · Yılbaşı Hediye Seçkisi 2026 kataloğu (Meta, tek feed). Kampanya 31 Aralık'ta kapanır.
 // Ürünler: ikas'taki "Yılbaşı Hediye Seçkisi" kategorisi, stoktaki her renk ayrı kart.
-//   - İndirimli ürün: üstü çizili eski fiyat + yeni fiyat + -%X · indirimsiz ürün: tek fiyat (aynı tasarım).
+//   - İndirimli ürün: üstü çizili eski fiyat + yeni fiyat + -%X · indirimsiz ürün: tek fiyat (aynı tasarım). Fiyatlar yuvarlanmaz.
 //   - Feed'e rengin stoktaki tüm bedenleri girer (piksel her bedenin varyant ID'sini gönderir), hepsi aynı görseli kullanır.
 //     item_group_id = ikas ürün ID'si + renk: Meta aynı rengin bedenlerini tek kart sayar, renkleri ayrı gösterir.
-//   - custom_label_0 = indirimli / indirimsiz (setleri filtrelemek için).
+//   - custom_label_0 = set grubu: stanley · giyim-ayakkabi · aksesuar · canta · diger · dusuk-deger (setleri filtrelemek için).
 // Kaynak: ikas'ın varyant bazlı Facebook CSV'si (renk/beden burada) + kategori listesi için ikas'ın parent XML'i.
 const fs = require('fs');
 const path = require('path');
@@ -25,8 +25,23 @@ const lower = (s) => String(s || '').toLocaleLowerCase('tr').trim();
 const colorOf = (it) => { const k = Object.keys(it.options || {}).find((n) => lower(n) !== 'beden'); return k ? it.options[k] : ''; };
 const slug = (s) => lower(s).normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
 
-// 1.234₺ — eski fiyat aşağı, yeni fiyat yukarı yuvarlanır (asla ödenenden düşük gösterilmez), yüzde aşağı yuvarlanır
-const tl = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + '₺';
+// Fiyatlar yuvarlanmaz, sitedeki fiyat neyse o: 1.299₺ · 3.999,20₺ (kuruş varsa iki hane). İndirim yüzdesi aşağı yuvarlanır.
+const tl = (n) => { const k = Math.round(n * 100) / 100; return k.toLocaleString('tr-TR', { minimumFractionDigits: k % 1 ? 2 : 0, maximumFractionDigits: 2 }) + '₺'; };
+
+// Set grupları (custom_label_0). Düşük değerli ürünler tasarımda kalır ama "tüm seçki" setine girmez (harcama gitmesin).
+const LOW_VALUE = [/^snowax /i, /^dr\. plus /i, /peace of foam/i, /banana\s+snowboard wax/i, /^sis /i];
+const APPAREL = /polar|mont|içlik|bot\b|terlik|mule|traction|fleece/i;
+const ACCESSORY = /eldiven|glove|mitt|bere|beanie|balaclava|tuke|çorab|sock|baby bear set/i;
+const BAG = /bag\b|çanta/i;
+function groupOf(it) {
+  const t = lower(it.baseTitle || it.title);
+  if (LOW_VALUE.some((r) => r.test(t))) return 'dusuk-deger';
+  if (lower(it.brand) === 'stanley') return 'stanley';
+  if (ACCESSORY.test(t)) return 'aksesuar';
+  if (APPAREL.test(t)) return 'giyim-ayakkabi';
+  if (BAG.test(t)) return 'canta';
+  return 'diger';
+}
 
 function prepare(items) {
   for (const it of items) {
@@ -36,7 +51,7 @@ function prepare(items) {
     // Başlıkta renk yoksa ekle ("Crab Grab Cinch Glove" → "Crab Grab Cinch Glove - True Black")
     if (c && !lower(it.title).includes(lower(c))) it.title = `${it.title} - ${c}`;
     if (c) it.group = `${it.group}-${slug(c)}`;
-    it.custom_label_0 = it.sale > 0 && it.sale < it.price ? 'indirimli' : 'indirimsiz';
+    it.custom_label_0 = groupOf(it);
   }
   return {};
 }
@@ -57,12 +72,12 @@ function toProduct(it, imgs) {
   if (lower(t).startsWith(lower(it.brand) + ' ')) t = t.slice(it.brand.length + 1);
   const parts = t.split(/\s-\s?|\s\|\s?/);
   const has = it.sale > 0 && it.sale < it.price;
-  const now = Math.ceil(has ? it.sale : it.price);
+  const now = has ? it.sale : it.price;
   const disc = has ? Math.floor(Math.round((1 - it.sale / it.price) * 10000) / 100) : 0;
   const n = imgs.length;
   return {
     brand: it.brand, name: parts[0].trim(), sub: parts.slice(1).map((s) => s.trim()).join(' · '), hasSub: parts.length > 1,
-    old: tl(Math.floor(it.price)), now: tl(now), disc: '-%' + disc, hasDisc: has && disc >= 1,
+    old: tl(it.price), now: tl(now), disc: '-%' + disc, hasDisc: has && disc >= 1,
     img1: imgs[0] || '', img2: imgs[1] || '', img3: imgs[2] || '',
     n1: n === 1, n2: n === 2, n3: n >= 3, notN2: n !== 2,
     bLogo: LOGOS[it.brand] || '',
