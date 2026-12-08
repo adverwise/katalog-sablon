@@ -203,18 +203,19 @@ const stamp = (logo, size, color = '#F3E6CF', rot = -12) => `<svg width="${size}
     <image href="${logo}" x="58" y="78" width="84" height="44" filter="url(#tint)"/>
   </g></svg>`;
 // Hediye kartı: ad ve fiyat, paketin altına iple bağlı krem bir kartta; solda el yazısıyla "Kime: sevdiğine".
+// Hediye kartı (Olta dili): beyaz, köşeleri 2px, Helvetica; büyük harf aralıklı etiketler, el yazısı/kalp yok. Paketten ince iple sarkar.
+// Sitedeki ürün kartı gibi: ad harf aralıklı düz yazı, fiyat kalın, indirimde üstü çizili eski fiyat ve siyah etiket.
 const giftCard = (p) => `
-  <svg class="abs" style="left:150px;top:868px" width="60" height="70"><path d="M30 0 C18 20 40 40 30 66" stroke="#F3E6CF" stroke-width="3" fill="none"/></svg>
-  <div class="abs" style="left:110px;right:110px;top:916px;height:136px;background:#F4ECDD;border-radius:10px;transform:rotate(-1.2deg);box-shadow:0 14px 26px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 40px 0 30px;gap:28px;color:#1E4631">
-    <span style="position:absolute;left:22px;top:16px;width:16px;height:16px;border-radius:50%;background:#1E4631;box-shadow:inset 0 0 0 3px #C9A227"></span>
-    <div style="flex-shrink:0;padding-left:26px;font-family:Caveat,cursive;line-height:1">
-      <div style="font-size:34px;font-weight:600;color:#1E4631">Kime:</div>
-      <div style="font-size:52px;font-weight:700;color:#8C1519;margin-top:-2px">sevdiğine ♥</div>
+  <svg class="abs" style="left:158px;top:872px" width="4" height="52"><line x1="2" y1="0" x2="2" y2="52" stroke="#F3E6CF" stroke-width="2"/></svg>
+  <div class="abs" style="left:110px;right:110px;top:918px;height:128px;background:#fff;border-radius:2px;display:flex;align-items:stretch;color:#000">
+    <span style="position:absolute;left:40px;top:12px;width:12px;height:12px;border-radius:50%;background:#1E4631"></span>
+    <div style="flex-shrink:0;width:300px;padding:34px 0 0 32px;display:flex;flex-direction:column;gap:14px;border-right:1px solid #E9E9E9">
+      <span style="font-weight:700;font-size:15px;letter-spacing:4px;color:#666">HEDİYE KARTI</span>
+      <span style="display:flex;align-items:flex-end;gap:10px;font-weight:700;font-size:20px;letter-spacing:3px">KİME<span style="flex:1;border-bottom:2px solid #000;margin:0 28px 5px 0"></span></span>
     </div>
-    <div style="align-self:stretch;margin:22px 0;border-left:2px dashed rgba(30,70,49,.35)"></div>
-    <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px">
-      <span class="name" style="max-width:100%;font-size:36px;color:#1E4631">${esc(p.name)}</span>
-      <div style="display:flex;align-items:baseline;gap:14px">${p.old ? `<span class="old">${esc(p.old)}</span>` : ''}<span class="now" style="font-size:52px">${esc(p.now)}</span></div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px;padding:0 34px">
+      <span class="name" style="max-width:100%;font-size:32px;letter-spacing:1px">${esc(p.name)}</span>
+      <div style="display:flex;align-items:baseline;gap:14px">${p.old ? `<span style="color:#999;text-decoration:line-through;font-size:24px">${esc(p.old)}</span>` : ''}<span class="now" style="font-size:48px">${esc(p.now)}</span></div>
     </div>
   </div>`;
 T.ES = (p, logo) => ebase(p, logo, { noLogo: true, front: `<div class="abs" style="left:872px;top:26px">${stamp(logo, 168)}</div>`, foot: giftCard(p) });
