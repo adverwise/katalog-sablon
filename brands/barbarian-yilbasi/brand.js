@@ -80,6 +80,8 @@ module.exports = {
   prepare: (items) => { for (const it of items) { if (isWinterDress(it)) it.custom_label_0 = 'elbise'; else if (isSetPiece(it)) it.custom_label_0 = 'takim'; } return ({ setPrice: buildSetPrices(items), colors: buildColors(items), pair: buildPairs(items), byHandle: (h) => { const x = items.find((i) => i.handle === h && i.images.length); return x ? x.images[0].replace(/width=1080/, 'width=1600') : null; } }); },
   feeds: [
     { key: 'yilbasi', template: 'X1', title: 'Gifting Season · Takım parçaları + kış elbiseleri', select: (it) => isSetPiece(it) || isWinterDress(it) },
+    // TikTok 9:16 (aynı tasarım, güvenli alana küçültülmüş kart); yalnız CSV üretir: feeds/yilbasi.tiktok.csv
+    { key: 'tt-yilbasi', template: 'X1V', height: 1920, tiktok: true, tiktokCsv: 'yilbasi', title: 'Gifting Season · TikTok 9:16', select: (it) => isSetPiece(it) || isWinterDress(it) },
   ],
   // Yakın plan kırpmalarda netlik için kaynağı 1600px iste (ortak motor 1080 istiyor)
   images: (it) => it.images.map((u) => u.replace(/width=1080/, 'width=1600')),

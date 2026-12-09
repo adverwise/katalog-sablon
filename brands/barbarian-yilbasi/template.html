@@ -100,6 +100,13 @@ document.body.innerHTML=document.body.innerHTML.replace('BANDV',band('va',11,fal
 const C=window.__CTX||{},p=C.p||{};
 window.__BROKEN=[];
 const $=id=>document.getElementById(id);
+// TikTok 9:16 (anahtar V ile biter): kare kart küçültülüp TikTok güvenli alanına (üst 140, alt 1380, sağ butonlar x>880) oturur;
+// örgü zemin ve kurdeleler tüm dikey alana uzar
+if(/V$/.test(C.key||'')){const s=.86,ox=-11,oy=296,L=-ox/s,T=-oy/s,W=1080/s,H=1920/s,ad=$('ad');
+ document.body.style.cssText='width:1080px;height:1920px;overflow:hidden;position:relative;background:#8a1220;margin:0';
+ ad.style.transformOrigin='0 0';ad.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;ad.style.overflow='visible';ad.style.background='transparent';
+ const t=document.querySelector('svg.tartan');t.style.inset='auto';t.style.left=L+'px';t.style.top=T+'px';t.style.width=W+'px';t.style.height=H+'px';t.setAttribute('viewBox',`${L} ${T} ${W} ${H}`);const r=t.querySelector('rect[fill="url(#fp)"]');r.setAttribute('x',L);r.setAttribute('y',T);r.setAttribute('width',W);r.setAttribute('height',H);
+ const b=document.querySelectorAll('.band');if(b[0]){b[0].style.top=T+'px';b[0].style.height=H+'px'}if(b[1]){b[1].style.left=L+'px';b[1].style.width=W+'px'}}
 $('logo').src=C.logo;
 $('xname').textContent=p.title||'';
 $('xprice').textContent=p.new||'';
