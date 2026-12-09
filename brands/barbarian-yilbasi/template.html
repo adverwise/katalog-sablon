@@ -102,7 +102,7 @@ window.__BROKEN=[];
 const $=id=>document.getElementById(id);
 // TikTok 9:16 (anahtar V ile biter): kare kart küçültülüp TikTok güvenli alanına (üst 140, alt 1380, sağ butonlar x>880) oturur;
 // örgü zemin ve kurdeleler tüm dikey alana uzar
-if(/V$/.test(C.key||'')){const s=.86,ox=-11,oy=296,L=-ox/s,T=-oy/s,W=1080/s,H=1920/s,ad=$('ad');
+if(/V$/.test(C.key||'')){const s=.93,ox=-28,oy=140,L=-ox/s,T=-oy/s,W=1080/s,H=1920/s,ad=$('ad');
  document.body.style.cssText='width:1080px;height:1920px;overflow:hidden;position:relative;background:#8a1220;margin:0';
  ad.style.transformOrigin='0 0';ad.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;ad.style.overflow='visible';ad.style.background='transparent';
  const t=document.querySelector('svg.tartan');t.style.inset='auto';t.style.left=L+'px';t.style.top=T+'px';t.style.width=W+'px';t.style.height=H+'px';t.setAttribute('viewBox',`${L} ${T} ${W} ${H}`);const r=t.querySelector('rect[fill="url(#fp)"]');r.setAttribute('x',L);r.setAttribute('y',T);r.setAttribute('width',W);r.setAttribute('height',H);
@@ -113,6 +113,21 @@ $('xprice').textContent=p.new||'';
 $('xset').textContent=p.set?('Takım '+p.set):'';if(!p.set)$('xset').style.display='none';
 if(p.old&&p.disc){$('xold').textContent=p.old;$('xdisc').textContent='%'+p.disc;$('xdisc').style.display='inline-block'}
 const BL=[68,516,508,496],TR=[652,68,360,350],BR=[652,516,360,496];
+// TikTok dikey: üst sıra dt, alt sıra db kadar uzar (kart 1080×(1080+dt+db)); kurdele, fiyonk, etiket, çerçeve ve yazılar kayar
+const VDT=/V$/.test(C.key||'')?120:0,VDB=/V$/.test(C.key||'')?220:0;
+if(VDT){const dt=VDT,db=VDB,Hc=1080+dt+db,sv=[...document.querySelectorAll('#ad > svg')];
+ TR[3]+=dt;BL[1]+=dt;BL[3]+=db;BR[1]+=dt;BR[3]+=db;
+ document.querySelector('svg.paper').style.height=(Hc-88)+'px';
+ const tall=e=>{e.style.height=Hc+'px';e.setAttribute('viewBox',`0 0 1080 ${Hc}`)};
+ const fr=sv.find(e=>e.querySelector('rect[x="58"]'));if(fr){tall(fr);fr.querySelector('rect[x="58"]').setAttribute('height',Hc-116);fr.querySelector('rect[x="64"]').setAttribute('height',Hc-128)}
+ const tg=$('tagg').ownerSVGElement;tall(tg);$('tagstr').setAttribute('transform',`translate(0,${dt})`);$('tagg').setAttribute('transform',`translate(470,${560+dt}) rotate(-10)`);
+ const sn=sv.find(e=>e.querySelector('filter#sb'));if(sn){tall(sn);const g=sn.querySelector('g[filter="url(#sg)"]');if(g){const c=g.cloneNode(true);c.setAttribute('transform',`translate(0,${Hc-1080})`);sn.appendChild(c)}}
+ const hs=sv.find(e=>e!==fr&&e!==tg&&e!==sn&&!e.classList.contains('tartan')&&!e.classList.contains('paper'));if(hs)hs.style.top=(dt/2)+'px';
+ ['logo','hb','xname'].forEach(id=>{const e=$(id);e.style.top=(parseFloat(e.style.top)+dt/2)+'px'});
+ [$('xold').parentNode,[...document.querySelectorAll('#ad > div')].find(e=>e.style.top==='328px')].forEach(e=>{if(e)e.style.top=(parseFloat(e.style.top)+dt/2)+'px'});
+ const b=document.querySelectorAll('.band');if(b[1])b[1].style.top=(446+dt)+'px';
+ const bw=document.querySelector('svg.bow');if(bw)bw.style.top=(330+dt)+'px';}
+
 const kind=p.kind||'top';
 const load=src=>new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>{window.__BROKEN.push(src);r(null)};i.src=src});
 function canvasAt(r){const c=document.createElement('canvas');c.width=r[2]*2;c.height=r[3]*2;c.style.cssText=`position:absolute;left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:1`;$('cells').appendChild(c);return c}
@@ -187,7 +202,7 @@ function oneZoom(g,img,W,H,pos){const a=analyze(img);const w=img.naturalWidth,h=
  const sx=Math.max(0,Math.min(w-cw,cx*w-cw/2)),sy=Math.max(0,Math.min(h-ch,cy*h-ch/2));
  g.fillStyle=rgb(a);g.fillRect(0,0,W,H);g.drawImage(img,sx,sy,cw,ch,0,0,W,H)}
 function chip(r,txt){const d=document.createElement('div');d.textContent=txt;d.style.cssText=`position:absolute;left:${r[0]+16}px;top:${r[1]+r[3]-62}px;z-index:3;background:#7a1322;color:#f6efe6;padding:8px 14px;font-weight:800;font-size:15px;letter-spacing:.1em;font-stretch:110%`;$('cells').appendChild(d)}
-function bigTag(){$('tagstr').setAttribute('d','M622,480 C650,560 700,640 752,690');$('tagg').setAttribute('transform','translate(722,640) rotate(-8) scale(1.45)')}
+function bigTag(){$('tagstr').setAttribute('d','M622,480 C650,560 700,640 752,690');$('tagg').setAttribute('transform',`translate(722,${640+VDT+VDB/2}) rotate(-8) scale(1.45)`);if(VDB)$('tagstr').setAttribute('d',`M622,480 C650,560 700,${640+VDB/2} 752,${690+VDB/2}`)}
 (async()=>{
  await document.fonts.ready;
  const pn=$('xname');let q=19;while(q>13&&pn.scrollWidth>470){q-=.5;pn.style.fontSize=q+'px'}
@@ -209,7 +224,7 @@ function bigTag(){$('tagstr').setAttribute('d','M622,480 C650,560 700,640 752,69
    let pair=null;if(p.pairFix)pair=await load(p.pairFix);else if(p.pairs&&kind!=='dress'){const c0=pcol(main);const cs=(await Promise.all(p.pairs.map(load))).filter(Boolean);let bd=1e9;for(const im of cs){const c=pcol(im);if(!c||!c0)continue;const d=Math.abs(c[0]-c0[0])+Math.abs(c[1]-c0[1])+Math.abs(c[2]-c0[2]);if(d<bd){bd=d;pair=im}}if(bd>40)pair=null}
    if(kind==='dress'){const r=canvasAt(BR);oneZoom(r.getContext('2d'),main,r.width,r.height,'br')}
    else if(pair){const r=canvasAt(BR);place(r.getContext('2d'),pair,r.width,r.height)}
-   else if(p.noPair){$('tagstr').setAttribute('d','');$('tagg').setAttribute('transform','translate(718,598) rotate(-6) scale(1.75)')}
+   else if(p.noPair){$('tagstr').setAttribute('d','');$('tagg').setAttribute('transform',`translate(718,${598+VDT+VDB/2}) rotate(-6) scale(1.75)`)}
    else{
    const cols=p.colors&&p.colors.imgs?(await Promise.all(p.colors.imgs.slice(0,4).map(load))).filter(Boolean):[];
    if(cols.length){
