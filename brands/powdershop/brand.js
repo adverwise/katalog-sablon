@@ -56,7 +56,8 @@ function prepare(items) {
   return {};
 }
 
-const inCategory = (it) => (it.categories || []).includes(CATEGORY);
+// Çantalar ve düşük değerli ürünler katalogdan çıkarıldı (Alp, 9 Aralık): feed'e hiç girmez
+const inCategory = (it) => (it.categories || []).includes(CATEGORY) && !['canta', 'dusuk-deger'].includes(it.custom_label_0);
 
 // ikas görselini en yüksek kaliteli JPEG'e çevir (webp sürümü fazla sıkıştırılmış, ince dokular kayboluyor)
 const hq = (u) => String(u).replace(/(cdn\.myikas\.com\/images\/[^/]+\/[0-9a-f-]{36})\/.*$/i, '$1/image_1950.jpeg');
