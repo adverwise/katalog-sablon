@@ -1,0 +1,13 @@
+{
+ "brand": "Powder Shop",
+ "updated": "2026-12-12T10:13:01.096Z",
+ "template": "86d21563",
+ "seconds": 35,
+ "feeds": {
+  "yilbasi": {
+   "url": "https://adverwise.github.io/katalog-sablon/powdershop/feeds/yilbasi.xml",
+   "items": 254,
+   "failed": 0
+  }
+ }
+}
