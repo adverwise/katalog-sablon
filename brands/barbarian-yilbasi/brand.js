@@ -57,9 +57,9 @@ function toProduct(it, imgs, ctx) {
   const set = ctx.setPrice(it);
   const title = upper(it.title);
   const kind = side(it) || (isWinterDress(it) ? 'dress' : 'top');
-  const p = { title, new: tl(Math.ceil(it.sale)), set: set ? tl(set) : null, imgs, kind };
+  const p = { title, new: tl(Math.ceil(it.sale)), set: null /* takım fiyatı gösterilmiyor (Alp, 15 Aralık) */, imgs, kind };
   // Elbiselerde indirim: eski fiyat üstü çizili + indirim oranı rozeti (oran aşağı yuvarlanır, olduğundan büyük görünmez)
-  if (kind === 'dress' && it.price > it.sale) { p.old = tl(Math.ceil(it.price)); p.disc = Math.floor(Math.round((1 - it.sale / it.price) * 10000) / 100); }
+  if (it.price > it.sale) { p.old = tl(Math.ceil(it.price)); p.disc = Math.floor(Math.round((1 - it.sale / it.price) * 10000) / 100); }
   if (imgs.length === 1) { p.colors = ctx.colors(it); if (PAIRFIX[it.handle]) p.pairFix = ctx.byHandle(PAIRFIX[it.handle]); else if (NOPAIR.has(it.handle)) p.noPair = true; else { const pr = ctx.pair(it); if (pr.length) p.pairs = pr; } }
   if (imgs.length === 2) { const z = ZOOM.find(([re]) => re.test(it.handle || '')); if (z) p.zoom = z[1]; }
   return p;

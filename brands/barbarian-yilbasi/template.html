@@ -38,7 +38,7 @@ body{background:#fff}
 <div id="hd" style="font-family:Archivo,sans-serif;font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:.92;color:#7a1322;font-size:90px;white-space:nowrap;display:inline-block;position:relative">GIFTING<br>SEASON.</div>
 <div style="margin-top:6px;color:#1f5a38;font-family:Pinyon Script,cursive;font-weight:400;font-size:34px;line-height:1.1;white-space:nowrap;font-stretch:100%">for you. or your favorite person.</div></div>
 <div id="xname" style="position:absolute;left:80px;top:344px;width:470px;z-index:2;color:#2a0a0c;font-weight:800;font-size:19px;letter-spacing:.02em;font-stretch:110%;white-space:nowrap"></div>
-<div style="position:absolute;left:80px;top:370px;z-index:2;display:flex;align-items:baseline;gap:12px"><span id="xold" style="font-size:22px;color:#6a4a4a;font-weight:600;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#7a1322"></span><b id="xprice" style="font-weight:900;font-size:34px;color:#2a0a0c;font-stretch:108%"></b><span id="xset" style="font-size:18px;color:#2a0a0c;font-weight:600"></span><span id="xdisc" style="display:none;align-self:center;background:#7a1322;color:#f6efe6;font-weight:800;font-size:16px;letter-spacing:.06em;padding:5px 10px;border-radius:4px;font-stretch:110%"></span></div>
+<div style="position:absolute;left:80px;top:370px;z-index:2;display:flex;align-items:baseline;gap:12px"><span id="xold" style="font-size:22px;color:#6a4a4a;font-weight:600;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#7a1322"></span><b id="xprice" style="font-weight:900;font-size:34px;color:#2a0a0c;font-stretch:108%"></b><span id="xset" style="font-size:18px;color:#2a0a0c;font-weight:600"></span><span id="xdisc" style="display:none;align-self:center;background:#7a1322;color:#f6efe6;font-weight:800;font-size:26px;letter-spacing:.04em;padding:6px 14px;border-radius:5px;font-stretch:110%"></span></div>
 <div style="position:absolute;left:80px;top:328px;width:300px;height:1.5px;background:#7a1322;opacity:.55;z-index:2"></div><svg style="position:absolute;inset:0;width:1080px;height:1080px;z-index:3;pointer-events:none" viewBox="0 0 1080 1080"><g style="filter:drop-shadow(0 0 1px rgba(90,40,40,.35))"><circle cx="184" cy="426" r="1.8" fill="#fff" opacity=".95"/><circle cx="523" cy="218" r="2.8" fill="#fff" opacity=".95"/><circle cx="525" cy="210" r="1.4" fill="#fff" opacity=".95"/><circle cx="404" cy="105" r="1.4" fill="#fff" opacity=".95"/><circle cx="526" cy="261" r="1.8" fill="#fff" opacity=".95"/><circle cx="363" cy="122" r="1.4" fill="#fff" opacity=".95"/><circle cx="342" cy="83" r="1.8" fill="#fff" opacity=".95"/><circle cx="501" cy="227" r="1.8" fill="#fff" opacity=".95"/><circle cx="455" cy="106" r="2.2" fill="#fff" opacity=".95"/><circle cx="424" cy="421" r="2.8" fill="#fff" opacity=".95"/><circle cx="327" cy="96" r="3.4" fill="#fff" opacity=".95"/><circle cx="531" cy="271" r="2.2" fill="#fff" opacity=".95"/><circle cx="491" cy="399" r="1.8" fill="#fff" opacity=".95"/><circle cx="402" cy="113" r="1.4" fill="#fff" opacity=".95"/><circle cx="455" cy="196" r="1.8" fill="#fff" opacity=".95"/><circle cx="455" cy="265" r="1.8" fill="#fff" opacity=".95"/><circle cx="477" cy="256" r="1.8" fill="#fff" opacity=".95"/><circle cx="564" cy="93" r="1.4" fill="#fff" opacity=".95"/><circle cx="530" cy="196" r="3.4" fill="#fff" opacity=".95"/><circle cx="515" cy="391" r="3.4" fill="#fff" opacity=".95"/><circle cx="479" cy="362" r="2.8" fill="#fff" opacity=".95"/><circle cx="431" cy="244" r="2.8" fill="#fff" opacity=".95"/><circle cx="482" cy="238" r="1.4" fill="#fff" opacity=".95"/><circle cx="558" cy="349" r="3.4" fill="#fff" opacity=".95"/><circle cx="483" cy="280" r="3.4" fill="#fff" opacity=".95"/><circle cx="445" cy="309" r="1.4" fill="#fff" opacity=".95"/></g></svg>
 
 
@@ -108,10 +108,11 @@ if(/V$/.test(C.key||'')){const s=.93,ox=-28,oy=140,L=-ox/s,T=-oy/s,W=1080/s,H=19
  const t=document.querySelector('svg.tartan');t.style.inset='auto';t.style.left=L+'px';t.style.top=T+'px';t.style.width=W+'px';t.style.height=H+'px';t.setAttribute('viewBox',`${L} ${T} ${W} ${H}`);const r=t.querySelector('rect[fill="url(#fp)"]');r.setAttribute('x',L);r.setAttribute('y',T);r.setAttribute('width',W);r.setAttribute('height',H);
  const b=document.querySelectorAll('.band');if(b[0]){b[0].style.top=T+'px';b[0].style.height=H+'px'}if(b[1]){b[1].style.left=L+'px';b[1].style.width=W+'px'}}
 $('logo').src=C.logo;
-$('xname').textContent=p.title||'';
+$('xname').textContent=p.title||'';{const n=$('xname');let f=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>470&&f>14){f-=1;n.style.fontSize=f+'px'}}
 $('xprice').textContent=p.new||'';
-$('xset').textContent=p.set?('Takım '+p.set):'';if(!p.set)$('xset').style.display='none';
-if(p.old&&p.disc){$('xold').textContent=p.old;$('xdisc').textContent='%'+p.disc;$('xdisc').style.display='inline-block'}
+$('xset').textContent=p.set?('Takım '+p.set):'';if(!p.set)$('xset').style.display='none';if(!(p.old&&p.disc))$('xold').style.display='none';
+if(p.old&&p.disc){$('xold').textContent=p.old;$('xdisc').textContent='%'+p.disc;$('xdisc').style.display='inline-block';if(p.set){const r=$('xset').parentNode;r.style.flexWrap='wrap';r.style.rowGap='6px';const br=document.createElement('span');br.style.cssText='flex-basis:100%;height:0';r.insertBefore(br,$('xdisc'));
+ if(!/V$/.test(C.key||'')){const up=(e,d)=>{if(e)e.style.top=(parseFloat(e.style.top)-d)+'px'};up($('logo'),14);up($('hb'),30);up([...document.querySelectorAll('#ad > div')].find(e=>e.style.top==='328px'),40);up($('xname'),40);up(r,40)}}}
 const BL=[68,516,508,496],TR=[652,68,360,350],BR=[652,516,360,496];
 // TikTok dikey: üst sıra dt, alt sıra db kadar uzar (kart 1080×(1080+dt+db)); kurdele, fiyonk, etiket, çerçeve ve yazılar kayar
 const VDT=/V$/.test(C.key||'')?120:0,VDB=/V$/.test(C.key||'')?220:0;
@@ -126,7 +127,12 @@ if(VDT){const dt=VDT,db=VDB,Hc=1080+dt+db,sv=[...document.querySelectorAll('#ad 
  ['logo','hb','xname'].forEach(id=>{const e=$(id);e.style.top=(parseFloat(e.style.top)+dt/2)+'px'});
  [$('xold').parentNode,[...document.querySelectorAll('#ad > div')].find(e=>e.style.top==='328px')].forEach(e=>{if(e)e.style.top=(parseFloat(e.style.top)+dt/2)+'px'});
  const b=document.querySelectorAll('.band');if(b[1])b[1].style.top=(446+dt)+'px';
- const bw=document.querySelector('svg.bow');if(bw)bw.style.top=(330+dt)+'px';}
+ const bw=document.querySelector('svg.bow');if(bw)bw.style.top=(330+dt)+'px';
+ const xd=$('xdisc');xd.style.fontSize='36px';xd.style.padding='3px 12px';xd.style.borderRadius='6px';xd.style.alignSelf='center';
+ // dikeyde ürün adı ve fiyat büyür, alttaki boşluğa iner
+ $('xname').style.fontSize='25px';$('xold').style.fontSize='28px';$('xprice').style.fontSize='44px';
+ [$('xname'),$('xold').parentNode,[...document.querySelectorAll('#ad > div')].find(e=>e.style.top===(328+dt/2)+'px')].forEach(e=>{if(e)e.style.top=(parseFloat(e.style.top)+28)+'px'});
+ $('xname').nextElementSibling;$('xold').parentNode.style.top=(parseFloat($('xold').parentNode.style.top)+6)+'px';}
 
 const kind=p.kind||'top';
 const load=src=>new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>{window.__BROKEN.push(src);r(null)};i.src=src});
