@@ -1,0 +1,36 @@
+{
+ "updated": "2026-12-19T14:23:04.134Z",
+ "brands": {
+  "powdershop": {
+   "brand": "Powder Shop",
+   "updated": "2026-12-19T14:22:57.448Z",
+   "template": "86d21563",
+   "seconds": 3,
+   "feeds": {
+    "yilbasi": {
+     "url": "https://adverwise.github.io/katalog-sablon/powdershop/feeds/yilbasi.xml",
+     "items": 197,
+     "failed": 0
+    }
+   }
+  },
+  "barbarian-yilbasi": {
+   "brand": "Barbarian Woman",
+   "updated": "2026-12-19T14:23:04.090Z",
+   "template": "91949cac",
+   "seconds": 7,
+   "feeds": {
+    "yilbasi": {
+     "url": "https://adverwise.github.io/katalog-sablon/barbarian-yilbasi/feeds/yilbasi.xml",
+     "items": 366,
+     "failed": 0
+    },
+    "tt-yilbasi": {
+     "url": "https://adverwise.github.io/katalog-sablon/barbarian-yilbasi/feeds/tt-yilbasi.xml",
+     "items": 366,
+     "failed": 0
+    }
+   }
+  }
+ }
+}
